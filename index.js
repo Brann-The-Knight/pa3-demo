@@ -69,7 +69,7 @@ console.log("POST ROUTE WAS REACHED");
     }
 });
 
-//POST route for twilio
+//POST route for twilio; it will send out 
 app.post('/api/send-sms', async (req, res) => {
     try {
         await sendTextMessage();
