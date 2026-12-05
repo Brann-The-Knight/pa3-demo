@@ -3,7 +3,7 @@
 
 // const express = require("express");
 // const mysql = require("mysql2/promise");
-import { sendTextMessage } from './app.js';
+import { sendTextMessage } from './twilio.js';
 
 import 'dotenv/config';
 
@@ -39,17 +39,18 @@ console.log("POST ROUTE WAS REACHED");
 
     try {
        
-        const { usValue, inUse, lightValue, inRoom } = req.body;
+        const { us_value, in_use, light_value, in_room } = req.body;
 
+        //table names have to be reset & fixed. Also clear the table's entries, not delete the table
         await db.execute(
-            "INSERT INTO usage_sensor (usValue, inUse, lightValue, inRoom) VALUES (?, ?, ?, ?)",
-            [usValue, inUse, lightValue, inRoom]
+            "INSERT INTO usage_sensor (us_value, in_use, light_value, in_room) VALUES (?, ?, ?, ?)",
+            [us_value, in_use, light_value, in_room]
         );
 
         console.log("Sensor data received:", 
-            usValue, inUse, lightValue, inRoom);
+            us_value, in_use, light_value, in_room);
         
-            if (Number(usValue) > 75) {
+            if (Number(us_value) > 75) {
             try {
                 await sendTextMessage();
                 console.log("SMS alert sent: ultrasonic value is too high.");
