@@ -33,6 +33,9 @@ db.getConnection()
 
 app.use(express.json());
 
+
+
+
 //POST route for sending to the database.
 app.post("/api/sensor", async (req, res) => {
 console.log("POST ROUTE WAS REACHED");
@@ -96,6 +99,25 @@ app.post('/api/send-sms', async (req, res) => {
 //         message: "Sensor data received"
 //     });
 // });
+
+
+app.get("/api/sensor-data", async (req, res) => {
+    try {
+        const [rows] = await db.execute(
+            `SELECT us_value, in_use, light_value, in_room, recorded_at
+             FROM usage_sensor
+             ORDER BY id DESC`
+             //LIMIT 20`
+        );
+
+        res.json(rows.reverse());
+    } catch (error) {
+        console.error("Failed to retrieve sensor data:", error);
+        res.status(500).json({
+            message: "Failed to retrieve sensor data"
+        });
+    }
+});
 
 app.listen(3000, "0.0.0.0", () => {
     console.log("Server running on port 3000");
