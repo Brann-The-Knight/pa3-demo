@@ -74,7 +74,7 @@ async function createChart() {
                     label: "Ultrasonic Sensor",
                     data: usValues,
                     borderColor: "blue",
-                    backgroundColor: "#b0a8fc;",
+                    //backgroundColor: "#b0a8fc;",
                     showLine: false,
                      pointRadius: 2
                 },
@@ -82,7 +82,7 @@ async function createChart() {
                     label: "Photoresistor",
                     data: readings.map(row => row.light_value),
                     borderColor: "orange",
-                    backgroundColor: "#fdc29b;",
+                    //backgroundColor: "#fdc29b;",
                     showLine: false,
                     pointRadius: 2
                 }]
@@ -138,14 +138,14 @@ async function createChart() {
                 labels: labels,
                 datasets: [
                     {
-                        label: "In Use",
+                        label: "Area In Use?",
                         data: readings.map(row => row.in_use),
-                        backgroundColor: "blue"
+                        backgroundColor: "green"
                     },
                     {
-                        label: "In Room",
+                        label: "Are Lights On?",
                         data: readings.map(row => row.in_room),
-                        backgroundColor: "yellow"
+                        backgroundColor: "purple"
                     }
                 ]
             },
