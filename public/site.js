@@ -123,7 +123,7 @@ async function createChart() {
         );
         sensorChart.update();
     });
-    //Take 2
+    //Take 2 for the bool buttons
     document.getElementById("toggleusBoolButton").addEventListener("click", function () {
     statusChart.setDatasetVisibility(
         0,
