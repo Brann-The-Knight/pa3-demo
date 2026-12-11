@@ -50,6 +50,7 @@ async function getSensorData() {
 
 
 let sensorChart;
+let statusChart;
 
 async function createChart() {
     const readings = await getSensorData();
@@ -73,6 +74,7 @@ async function createChart() {
                     label: "Ultrasonic Sensor",
                     data: usValues,
                     borderColor: "blue",
+                    backgroundColor: "#b0a8fc;",
                     showLine: false,
                      pointRadius: 2
                 },
@@ -80,7 +82,7 @@ async function createChart() {
                     label: "Photoresistor",
                     data: readings.map(row => row.light_value),
                     borderColor: "orange",
-                    //backgroundColor: "orange",
+                    backgroundColor: "#fdc29b;",
                     showLine: false,
                     pointRadius: 2
                 }]
@@ -108,6 +110,24 @@ async function createChart() {
         );
         sensorChart.update();
     });
+    //Take 2
+    document.getElementById("toggleusBoolButton").addEventListener("click", function () {
+    sensorChart.setDatasetVisibility(
+        0,
+        !sensorChart.isDatasetVisible(0)
+    );
+    sensorChart.update();
+    });
+
+    document.getElementById("toggleLightBoolButton").addEventListener("click", function () {
+        sensorChart.setDatasetVisibility(
+            1,
+            !sensorChart.isDatasetVisible(1)
+        );
+        sensorChart.update();
+    });
+    //---------------
+
     //---------------
 
     statusChart = new Chart(
@@ -147,4 +167,49 @@ async function createChart() {
     );
 }
 
-createChart().catch(console.error);
+
+//OG chart line
+//createChart().catch(console.error);
+
+//should update my charts with new data
+async function updateCharts() {
+    try {
+        const readings = await getSensorData();
+
+        const labels = readings.map(
+            row => new Date(row.recorded_at).toLocaleString()
+        );
+
+        // Update the ultrasonic and photoresistor chart
+        sensorChart.data.labels = labels;
+
+        sensorChart.data.datasets[0].data =
+            readings.map(row => row.us_value);
+
+        sensorChart.data.datasets[1].data =
+            readings.map(row => row.light_value);
+
+        sensorChart.update();
+
+        // Update the Boolean chart
+        statusChart.data.labels = labels;
+
+        statusChart.data.datasets[0].data =
+            readings.map(row => row.in_use);
+
+        statusChart.data.datasets[1].data =
+            readings.map(row => row.in_room);
+
+        statusChart.update();
+
+    } catch (error) {
+        console.error("Chart update failed:", error);
+    }
+}
+
+//should set the chart to dynamically update
+createChart()
+    .then(() => {
+        setInterval(updateCharts, 5000);
+    })
+    .catch(console.error);

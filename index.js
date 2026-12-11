@@ -100,11 +100,12 @@ app.post('/api/send-sms', async (req, res) => {
 //     });
 // });
 
-
+//app.get for the values table
 app.get("/api/sensor-data", async (req, res) => {
     try {
         const [rows] = await db.execute(
-            `SELECT us_value, in_use, light_value, in_room, recorded_at
+            //`SELECT us_value, in_use, light_value, in_room, recorded_at
+            `SELECT us_value, light_value, recorded_at
              FROM usage_sensor
              ORDER BY id DESC`
              //LIMIT 20`
@@ -118,6 +119,25 @@ app.get("/api/sensor-data", async (req, res) => {
         });
     }
 });
+
+//app.get for the true/false table
+app.get("/api/sensor-status", async (req, res) => {
+    try {
+        const [rows] = await db.execute(
+            `SELECT in_use, in_room, recorded_at
+             FROM usage_sensor
+             ORDER BY id DESC`
+        );
+
+        res.json(rows.reverse());
+    } catch (error) {
+        console.error("Failed to retrieve sensor status:", error);
+        res.status(500).json({
+            message: "Failed to retrieve sensor status"
+        });
+    }
+});
+
 
 app.listen(3000, "0.0.0.0", () => {
     console.log("Server running on port 3000");
