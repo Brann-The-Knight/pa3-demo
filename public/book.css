@@ -34,3 +34,23 @@ button, select {
         grid-template-columns: 1fr;
     }
 }
+
+#toggleUsButton {
+    background-color: blue;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
+
+#toggleLightButton {
+    background-color: orange;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
