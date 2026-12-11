@@ -71,7 +71,9 @@ async function createChart() {
                 datasets: [{
                     label: "Ultrasonic Sensor",
                     data: usValues,
-                    borderColor: "blue"
+                    borderColor: "blue",
+                    showLine: false,
+                     pointRadius: 5
                 }]
             },
             options: {
