@@ -91,12 +91,12 @@ async function createChart() {
                     {
                         label: "In Use",
                         data: readings.map(row => row.in_use),
-                        backgroundColor: "green"
+                        backgroundColor: "blue"
                     },
                     {
                         label: "In Room",
                         data: readings.map(row => row.in_room),
-                        backgroundColor: "orange"
+                        backgroundColor: "yellow"
                     }
                 ]
             },
