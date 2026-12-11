@@ -74,7 +74,7 @@ async function createChart() {
                     data: usValues,
                     borderColor: "blue",
                     showLine: false,
-                     pointRadius: 1
+                     pointRadius: 2
                 },
                 {
                     label: "Photoresistor",
@@ -82,7 +82,7 @@ async function createChart() {
                     borderColor: "orange",
                     //backgroundColor: "orange",
                     showLine: false,
-                    pointRadius: 1
+                    pointRadius: 2
                 }]
             },
             options: {
