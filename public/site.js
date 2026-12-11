@@ -37,11 +37,11 @@
 //     }, 
 // );
 
-async function getSensorData() {
-    const response = await fetch("api/sensor-data");
+async function getSensorStatus() {
+    const response = await fetch("/api/sensor-status");
 
     if (!response.ok) {
-        throw new Error("Unable to load sensor data");
+        throw new Error("Unable to load sensor status");
     }
 
     return await response.json();
@@ -54,10 +54,15 @@ let statusChart;
 
 async function createChart() {
     const readings = await getSensorData();
+    const statuses = await getSensorStatus();
 
-    const labels = readings.map(
-        row => new Date(row.recorded_at).toLocaleString()
-    );
+    // const labels = readings.map(
+    //     row => new Date(row.recorded_at).toLocaleString()
+    // );
+    const statusLabels = statuses.map(
+    row => new Date(row.recorded_at).toLocaleString()
+);
+
 
     const usValues = readings.map(
         row => row.us_value
@@ -112,19 +117,19 @@ async function createChart() {
     });
     //Take 2
     document.getElementById("toggleusBoolButton").addEventListener("click", function () {
-    sensorChart.setDatasetVisibility(
+    statusChart.setDatasetVisibility(
         0,
-        !sensorChart.isDatasetVisible(0)
+        !statusChart.isDatasetVisible(0)
     );
-    sensorChart.update();
+    statusChart.update();
     });
 
     document.getElementById("toggleLightBoolButton").addEventListener("click", function () {
-        sensorChart.setDatasetVisibility(
+        statusChart.setDatasetVisibility(
             1,
-            !sensorChart.isDatasetVisible(1)
+            !statusChart.isDatasetVisible(1)
         );
-        sensorChart.update();
+        statusChart.update();
     });
     //---------------
 
@@ -139,12 +144,12 @@ async function createChart() {
                 datasets: [
                     {
                         label: "Area In Use?",
-                        data: readings.map(row => row.in_use),
+                        data: statuses.map(row => row.in_use),
                         backgroundColor: "green"
                     },
                     {
                         label: "Are Lights On?",
-                        data: readings.map(row => row.in_room),
+                        data: statuses.map(row => row.in_room),
                         backgroundColor: "purple"
                     }
                 ]
@@ -175,12 +180,17 @@ async function createChart() {
 async function updateCharts() {
     try {
         const readings = await getSensorData();
+        const statuses = await getSensorStatus();
 
         const labels = readings.map(
             row => new Date(row.recorded_at).toLocaleString()
         );
 
-        // Update the ultrasonic and photoresistor chart
+        const statusLabels = statuses.map(
+            row => new Date(row.recorded_at).toLocaleString()
+        );
+
+        // Update the sensor dot chart
         sensorChart.data.labels = labels;
 
         sensorChart.data.datasets[0].data =
@@ -192,13 +202,13 @@ async function updateCharts() {
         sensorChart.update();
 
         // Update the Boolean chart
-        statusChart.data.labels = labels;
+        statusChart.data.labels = statusLabels;
 
         statusChart.data.datasets[0].data =
-            readings.map(row => row.in_use);
+            statuses.map(row => row.in_use);
 
         statusChart.data.datasets[1].data =
-            readings.map(row => row.in_room);
+            statuses.map(row => row.in_room);
 
         statusChart.update();
 
