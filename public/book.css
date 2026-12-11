@@ -54,3 +54,23 @@ button, select {
     font-family: 'MedievalSharp', serif;
     transition: 0.2s ease;
 }
+
+#toggleLightBoolButton {
+    background-color: blue;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
+
+#toggleusBoolButton {
+    background-color: orange;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
