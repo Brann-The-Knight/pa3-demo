@@ -105,7 +105,7 @@ app.get("/api/sensor-data", async (req, res) => {
     try {
         const [rows] = await db.execute(
             //`SELECT us_value, in_use, light_value, in_room, recorded_at
-            `SELECT us_value, light_value, SELECT CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
+            `SELECT us_value, light_value, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
              FROM usage_sensor
              ORDER BY id DESC`
              //LIMIT 20`
@@ -124,7 +124,7 @@ app.get("/api/sensor-data", async (req, res) => {
 app.get("/api/sensor-status", async (req, res) => {
     try {
         const [rows] = await db.execute(
-            `SELECT in_use, in_room, SELECT CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
+            `SELECT in_use, in_room, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
              FROM usage_sensor
              ORDER BY id DESC`
         );
