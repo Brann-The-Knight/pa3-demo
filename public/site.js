@@ -80,6 +80,42 @@ async function createChart() {
             }
         }
     );
+
+    statusChart = new Chart(
+        document.getElementById("statusChart"),
+        {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "In Use",
+                        data: readings.map(row => row.in_use),
+                        backgroundColor: "green"
+                    },
+                    {
+                        label: "In Room",
+                        data: readings.map(row => row.in_room),
+                        backgroundColor: "orange"
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 1,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        }
+    );
 }
 
 createChart().catch(console.error);
