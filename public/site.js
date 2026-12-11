@@ -80,9 +80,9 @@ async function createChart() {
                     label: "Photoresistor",
                     data: readings.map(row => row.light_value),
                     borderColor: "orange",
-                    backgroundColor: "orange",
+                    //backgroundColor: "orange",
                     showLine: false,
-                    pointRadius: 5
+                    pointRadius: 3
                 }]
             },
             options: {
