@@ -92,6 +92,24 @@ async function createChart() {
         }
     );
 
+    //Adding buttons
+    document.getElementById("toggleUsButton").addEventListener("click", function () {
+    sensorChart.setDatasetVisibility(
+        0,
+        !sensorChart.isDatasetVisible(0)
+    );
+    sensorChart.update();
+    });
+
+    document.getElementById("toggleLightButton").addEventListener("click", function () {
+        sensorChart.setDatasetVisibility(
+            1,
+            !sensorChart.isDatasetVisible(1)
+        );
+        sensorChart.update();
+    });
+    //---------------
+
     statusChart = new Chart(
         document.getElementById("statusChart"),
         {
