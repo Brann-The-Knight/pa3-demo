@@ -34,13 +34,13 @@ async function sendTextMessage() {
     //need to account for the latency to do the things
     const result = await client.messages.create({
         //allows us to send the pre-built messages
-        body: "sms_internal_alerts",
+        body: "person has left",
         from: process.env.TWILIO_PHONE_NUMBER,
         to: process.env.MY_PHONE_NUMBER
     });
 
 
-    console.log("SMS submitted:", message.sid);
+    console.log("SMS submitted:", result.sid);
     return result;
 }
 
