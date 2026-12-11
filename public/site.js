@@ -60,6 +60,7 @@ async function createChart() {
 
     const usValues = readings.map(
         row => row.us_value
+        //row => row.light_value
     );
 
     sensorChart = new Chart(
@@ -74,6 +75,14 @@ async function createChart() {
                     borderColor: "blue",
                     showLine: false,
                      pointRadius: 3
+                },
+                {
+                    label: "Photoresistor",
+                    data: readings.map(row => row.light_value),
+                    borderColor: "orange",
+                    backgroundColor: "orange",
+                    showLine: false,
+                    pointRadius: 5
                 }]
             },
             options: {
