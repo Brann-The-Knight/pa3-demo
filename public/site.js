@@ -58,8 +58,8 @@ async function createChart() {
         row => new Date(row.recorded_at).toLocaleString()
     );
 
-    const temperatures = readings.map(
-        row => row.temperature
+    const usValues = readings.map(
+        row => row.us_value
     );
 
     sensorChart = new Chart(
@@ -69,8 +69,8 @@ async function createChart() {
             data: {
                 labels: labels,
                 datasets: [{
-                    label: "Temperature",
-                    data: temperatures,
+                    label: "Ultrasonic Sensor",
+                    data: usValues,
                     borderColor: "blue"
                 }]
             },
