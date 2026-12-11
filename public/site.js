@@ -73,7 +73,7 @@ async function createChart() {
                     data: usValues,
                     borderColor: "blue",
                     showLine: false,
-                     pointRadius: 5
+                     pointRadius: 3
                 }]
             },
             options: {
