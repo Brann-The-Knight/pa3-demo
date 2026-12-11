@@ -46,7 +46,15 @@ async function getSensorStatus() {
 
     return await response.json();
 }
+async function getSensorData() {
+    const response = await fetch("/api/sensor-data");
 
+    if (!response.ok) {
+        throw new Error("Unable to load sensor data");
+    }
+
+    return await response.json();
+}
 
 
 let sensorChart;
@@ -56,9 +64,9 @@ async function createChart() {
     const readings = await getSensorData();
     const statuses = await getSensorStatus();
 
-    // const labels = readings.map(
-    //     row => new Date(row.recorded_at).toLocaleString()
-    // );
+    const labels = readings.map(
+        row => new Date(row.recorded_at).toLocaleString()
+    );
     const statusLabels = statuses.map(
     row => new Date(row.recorded_at).toLocaleString()
 );
@@ -140,7 +148,7 @@ async function createChart() {
         {
             type: "bar",
             data: {
-                labels: labels,
+                labels: statusLabels,
                 datasets: [
                     {
                         label: "Area In Use?",
