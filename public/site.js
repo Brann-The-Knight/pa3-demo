@@ -175,7 +175,7 @@ async function createChart() {
     //Warning lines
     document.getElementById("toggleUsOverButton").addEventListener("click", function () {
     sensorChart.setDatasetVisibility(
-        0,
+        2,
         !sensorChart.isDatasetVisible(2)
     );
     sensorChart.update();
@@ -183,7 +183,7 @@ async function createChart() {
 
     document.getElementById("toggleLightUnderButton").addEventListener("click", function () {
     sensorChart.setDatasetVisibility(
-        0,
+        3,
         !sensorChart.isDatasetVisible(3)
     );
     sensorChart.update();
