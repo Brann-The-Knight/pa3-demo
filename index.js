@@ -1,8 +1,4 @@
-//should require the .dotenv file to access database
-// require("dotenv").config();
 
-// const express = require("express");
-// const mysql = require("mysql2/promise");
 import { sendTextMessage } from './twilio.js';
 
 import 'dotenv/config';
@@ -46,11 +42,8 @@ console.log("POST ROUTE WAS REACHED");
        
         const { us_value, in_use, light_value, in_room } = req.body;
 
-        //table names have to be reset & fixed. Also clear the table's entries, not delete the table
-        // await db.execute(
-        //     "INSERT INTO usage_sensor (us_value, in_use, light_value, in_room) VALUES (?, ?, ?, ?)",
-        //     [us_value, in_use, light_value, in_room]
-        // );
+        
+        
         await insertSensorData(
         us_value,
         in_use,
@@ -102,27 +95,15 @@ app.post('/api/send-sms', async (req, res) => {
     }
 });
 
-// app.post("/api/sensor", (req, res) => {
-//     console.log(req.body);
-//     res.json({
-//         message: "Sensor data received"
-//     });
-// });
+
 
 //app.get for the values table
 app.get("/api/sensor-data", async (req, res) => {
     try {
-        // const [rows] = await db.execute(
-        //     // //`SELECT us_value, in_use, light_value, in_room, recorded_at
-        //     // `SELECT us_value, light_value, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
-        //     //  FROM usage_sensor
-        //     //  ORDER BY id DESC`
-        //     //  //LIMIT 20`
-        // );
 
         const rows = await getSensorData();
         res.json(rows);
-        // res.json(rows.reverse());
+       
     } catch (error) {
         console.error("Failed to retrieve sensor data:", error);
         res.status(500).json({
@@ -134,14 +115,6 @@ app.get("/api/sensor-data", async (req, res) => {
 //app.get for the true/false table
 app.get("/api/sensor-status", async (req, res) => {
     try {
-        // const [rows] = await db.execute(
-        //     `SELECT in_use, in_room, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
-        //      FROM usage_sensor
-        //      ORDER BY id DESC`
-        // );
-
-        // res.json(rows.reverse());
-
         const rows = await getSensorStatus();
         res.json(rows);
 
