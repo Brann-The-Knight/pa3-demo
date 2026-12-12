@@ -121,7 +121,8 @@ async function createChart() {
                     borderDash: [6, 6],
                     pointRadius: 0,
                     showLine: true,
-                    fill: false
+                    fill: false,
+                    hidden: true
                 },
                 {
                     label: "Light Under Line",
@@ -131,7 +132,8 @@ async function createChart() {
                     borderDash: [6, 6],
                     pointRadius: 0,
                     showLine: true,
-                    fill: false
+                    fill: false,
+                    hidden: true
                 }
             ]
             },
