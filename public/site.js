@@ -97,7 +97,7 @@ async function createChart() {
             data: {
                 labels: labels,
                 datasets: [{
-                    label: "Ultrasonic Sensor",
+                    label: "Ultrasonic Sensor [cm]",
                     data: usValues,
                     borderColor: "blue",
                     //backgroundColor: "#b0a8fc;",
