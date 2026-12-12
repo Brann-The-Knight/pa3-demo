@@ -127,7 +127,7 @@ async function createChart() {
                 {
                     label: "Light Under Line",
                     data: labels.map(() => LIGHT_ON_THRESHOLD),
-                    borderColor: "purple",
+                    borderColor: "#7e0097;",
                     borderWidth: 2,
                     borderDash: [6, 6],
                     pointRadius: 0,
