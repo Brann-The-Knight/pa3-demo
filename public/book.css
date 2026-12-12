@@ -76,7 +76,8 @@ button, select {
 }
 
 #toggleLightUnderButton {
-    background-color: purple;
+    /* background-color: #bf5fff; */
+    background-color: #6000a0;
     color: #ededed;
     padding: 10px 16px;
     border: none;
