@@ -66,11 +66,13 @@ async function createChart() {
 
     const labels = readings.map(
         // row => new Date(row.recorded_at).toLocaleString()
-        row => new Date(row.local_time).toLocaleString()
+        // row => new Date(row.local_time).toLocaleString()
+        row => row.local_time
     );
     const statusLabels = statuses.map(
     // row => new Date(row.recorded_at).toLocaleString()
-    row => new Date(row.local_time).toLocaleString()
+    // row => new Date(row.local_time).toLocaleString()
+    row => row.local_time
 );
 
 
@@ -194,12 +196,14 @@ async function updateCharts() {
 
         const labels = readings.map(
             // row => new Date(row.recorded_at).toLocaleString()
-            row => new Date(row.local_time).toLocaleString()
+            // row => new Date(row.local_time).toLocaleString()
+            row => row.local_time
         );
 
         const statusLabels = statuses.map(
             // row => new Date(row.recorded_at).toLocaleString()
-            row => new Date(row.local_time).toLocaleString()
+            // row => new Date(row.local_time).toLocaleString()
+            row => row.local_time
         );
 
         // Update the sensor dot chart
