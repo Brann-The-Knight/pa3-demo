@@ -176,7 +176,7 @@ async function createChart() {
     document.getElementById("toggleUsOverButton").addEventListener("click", function () {
     sensorChart.setDatasetVisibility(
         0,
-        !sensorChart.isDatasetVisible(0)
+        !sensorChart.isDatasetVisible(2)
     );
     sensorChart.update();
     });
@@ -184,7 +184,7 @@ async function createChart() {
     document.getElementById("toggleLightUnderButton").addEventListener("click", function () {
     sensorChart.setDatasetVisibility(
         0,
-        !sensorChart.isDatasetVisible(0)
+        !sensorChart.isDatasetVisible(3)
     );
     sensorChart.update();
     });
