@@ -11,6 +11,14 @@ import express from 'express';
 import mysql from 'mysql2/promise';
 import db from './database.js';
 
+
+//importing from sensor.js
+import {
+    insertSensorData,
+    getSensorData,
+    getSensorStatus
+} from './sensor.js';
+
 const app = express();
 
 
