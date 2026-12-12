@@ -205,13 +205,21 @@ async function updateCharts() {
         const labels = readings.map(
             // row => new Date(row.recorded_at).toLocaleString()
             // row => new Date(row.local_time).toLocaleString()
-            row => row.local_time
+            //row => row.local_time
+            row => String(row.local_time)
+            .replace("T", " ")
+            .replace("Z", "")
+            .replace(".000", "")
         );
 
         const statusLabels = statuses.map(
             // row => new Date(row.recorded_at).toLocaleString()
             // row => new Date(row.local_time).toLocaleString()
-            row => row.local_time
+            //row => row.local_time
+            row => String(row.local_time)
+            .replace("T", " ")
+            .replace("Z", "")
+            .replace(".000", "")
         );
 
         // Update the sensor dot chart
