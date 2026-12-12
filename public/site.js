@@ -114,7 +114,7 @@ async function createChart() {
                 },
                 //Ultrasonic out of sight line
                 {
-                    label: "US Over",
+                    label: "US Over Line",
                     data: labels.map(() => 60),
                     borderColor: "red",
                     borderWidth: 2,
@@ -124,7 +124,7 @@ async function createChart() {
                     fill: false
                 },
                 {
-                    label: "Light Under",
+                    label: "Light Under Line",
                     data: labels.map(() => LIGHT_ON_THRESHOLD),
                     borderColor: "purple",
                     borderWidth: 2,
@@ -172,6 +172,25 @@ async function createChart() {
         );
         sensorChart.update();
     });
+    //Warning lines
+    document.getElementById("toggleUsOverButton").addEventListener("click", function () {
+    sensorChart.setDatasetVisibility(
+        0,
+        !sensorChart.isDatasetVisible(0)
+    );
+    sensorChart.update();
+    });
+
+    document.getElementById("toggleLightUnderButton").addEventListener("click", function () {
+    sensorChart.setDatasetVisibility(
+        0,
+        !sensorChart.isDatasetVisible(0)
+    );
+    sensorChart.update();
+    });
+
+
+
     //Take 2 for the bool buttons
     document.getElementById("toggleusBoolButton").addEventListener("click", function () {
     statusChart.setDatasetVisibility(

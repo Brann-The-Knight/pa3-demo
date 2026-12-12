@@ -74,3 +74,23 @@ button, select {
     font-family: 'MedievalSharp', serif;
     transition: 0.2s ease;
 }
+
+#toggleLightUnderButton {
+    background-color: purple;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
+
+#toggleUsOverButton {
+    background-color: red;
+    color: #ededed;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'MedievalSharp', serif;
+    transition: 0.2s ease;
+}
