@@ -223,12 +223,12 @@ async function createChart() {
                     {
                         label: "Area In Use?",
                         data: statuses.map(row => row.in_use),
-                        backgroundColor: "blue"
+                        backgroundColor: "red"
                     },
                     {
                         label: "Are Lights On?",
                         data: statuses.map(row => row.in_room),
-                        backgroundColor: "orange"
+                        backgroundColor: "#863eb6"
                     }
                 ]
             },

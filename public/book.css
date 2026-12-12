@@ -56,7 +56,7 @@ button, select {
 }
 
 #toggleLightBoolButton {
-    background-color: orange;
+    background-color: #863eb6;
     color: #ededed;
     padding: 10px 16px;
     border: none;
@@ -66,7 +66,7 @@ button, select {
 }
 
 #toggleusBoolButton {
-    background-color: blue;
+    background-color: red;
     color: #ededed;
     padding: 10px 16px;
     border: none;
