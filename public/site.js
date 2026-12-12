@@ -113,9 +113,23 @@ async function createChart() {
                 }]
             },
             options: {
-                responsive: true,
-                maintainAspectRatio: false
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Local time"
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: "Sensor Reading"
+                    }
+                }
             }
+        }
         }
     );
 
@@ -178,16 +192,26 @@ async function createChart() {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Local Time"
+                        }
+                    },
                     y: {
                         beginAtZero: true,
                         min: 0,
                         max: 1,
                         ticks: {
                             stepSize: 1
+                        },
+                        title: {
+                            display: true,
+                            text: "Status (0 = No, 1 = Yes)"
                         }
                     }
                 }
-            }
+             }
         }
     );
 }

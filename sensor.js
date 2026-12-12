@@ -1,5 +1,6 @@
 import db from './database.js';
 
+//database queries
 export async function insertSensorData(
     us_value, in_use, light_value, in_room
 ) {
