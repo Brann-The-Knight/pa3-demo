@@ -59,6 +59,7 @@ async function getSensorData() {
 
 let sensorChart;
 let statusChart;
+const LIGHT_ON_THRESHOLD = 23;
 
 async function createChart() {
     const readings = await getSensorData();
@@ -113,9 +114,19 @@ async function createChart() {
                 },
                 //Ultrasonic out of sight line
                 {
-                    label: "Ultrasonic Warning Threshold",
+                    label: "US Over",
                     data: labels.map(() => 60),
                     borderColor: "red",
+                    borderWidth: 2,
+                    borderDash: [6, 6],
+                    pointRadius: 0,
+                    showLine: true,
+                    fill: false
+                },
+                {
+                    label: "Light Under",
+                    data: labels.map(() => LIGHT_ON_THRESHOLD),
+                    borderColor: "purple",
                     borderWidth: 2,
                     borderDash: [6, 6],
                     pointRadius: 0,
@@ -269,6 +280,9 @@ async function updateCharts() {
         
         sensorChart.data.datasets[2].data =
             labels.map(() => 60);
+
+        sensorChart.data.datasets[3].data =
+            labels.map(() => LIGHT_ON_THRESHOLD);
 
         sensorChart.update();
 
