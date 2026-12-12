@@ -8,7 +8,6 @@ import { sendTextMessage } from './twilio.js';
 import 'dotenv/config';
 
 import express from 'express';
-import mysql from 'mysql2/promise';
 import db from './database.js';
 
 
@@ -48,10 +47,17 @@ console.log("POST ROUTE WAS REACHED");
         const { us_value, in_use, light_value, in_room } = req.body;
 
         //table names have to be reset & fixed. Also clear the table's entries, not delete the table
-        await db.execute(
-            "INSERT INTO usage_sensor (us_value, in_use, light_value, in_room) VALUES (?, ?, ?, ?)",
-            [us_value, in_use, light_value, in_room]
+        // await db.execute(
+        //     "INSERT INTO usage_sensor (us_value, in_use, light_value, in_room) VALUES (?, ?, ?, ?)",
+        //     [us_value, in_use, light_value, in_room]
+        // );
+        await insertSensorData(
+        us_value,
+        in_use,
+        light_value,
+        in_room
         );
+
 
         console.log("Sensor data received:", 
             us_value, in_use, light_value, in_room);
@@ -106,15 +112,17 @@ app.post('/api/send-sms', async (req, res) => {
 //app.get for the values table
 app.get("/api/sensor-data", async (req, res) => {
     try {
-        const [rows] = await db.execute(
-            //`SELECT us_value, in_use, light_value, in_room, recorded_at
-            `SELECT us_value, light_value, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
-             FROM usage_sensor
-             ORDER BY id DESC`
-             //LIMIT 20`
-        );
+        // const [rows] = await db.execute(
+        //     // //`SELECT us_value, in_use, light_value, in_room, recorded_at
+        //     // `SELECT us_value, light_value, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
+        //     //  FROM usage_sensor
+        //     //  ORDER BY id DESC`
+        //     //  //LIMIT 20`
+        // );
 
-        res.json(rows.reverse());
+        const rows = await getSensorData();
+        res.json(rows);
+        // res.json(rows.reverse());
     } catch (error) {
         console.error("Failed to retrieve sensor data:", error);
         res.status(500).json({
@@ -126,13 +134,17 @@ app.get("/api/sensor-data", async (req, res) => {
 //app.get for the true/false table
 app.get("/api/sensor-status", async (req, res) => {
     try {
-        const [rows] = await db.execute(
-            `SELECT in_use, in_room, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
-             FROM usage_sensor
-             ORDER BY id DESC`
-        );
+        // const [rows] = await db.execute(
+        //     `SELECT in_use, in_room, CONVERT_TZ(recorded_at, 'UTC', 'America/Boise') AS local_time 
+        //      FROM usage_sensor
+        //      ORDER BY id DESC`
+        // );
 
-        res.json(rows.reverse());
+        // res.json(rows.reverse());
+
+        const rows = await getSensorStatus();
+        res.json(rows);
+
     } catch (error) {
         console.error("Failed to retrieve sensor status:", error);
         res.status(500).json({
