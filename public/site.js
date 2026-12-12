@@ -114,7 +114,7 @@ async function createChart() {
                 //Ultrasonic out of sight line
                 {
                     label: "Ultrasonic Warning Threshold",
-                    data: labels.map(() => 75),
+                    data: labels.map(() => 60),
                     borderColor: "red",
                     borderWidth: 2,
                     borderDash: [6, 6],
@@ -268,7 +268,7 @@ async function updateCharts() {
             readings.map(row => row.light_value);
         
         sensorChart.data.datasets[2].data =
-            labels.map(() => 75);
+            labels.map(() => 60);
 
         sensorChart.update();
 
